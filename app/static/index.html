@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karting Race Control</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">KRC</div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard">Race Control</button>
+        <button class="nav-item" data-view="ai">AI Validation</button>
+        <button class="nav-item" data-view="leaderboard">Live Leaderboard</button>
+        <button class="nav-item" data-view="racer">Racer Dashboard</button>
+        <button class="nav-item" data-view="audit">Audit & Penalties</button>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h1>Go-Karting Tournament Command</h1>
+          <p class="subtitle">Live race intelligence for organisers, racers, and spectators.</p>
+        </div>
+        <div class="status-pill">Session Live • 12 Karts</div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="grid">
+          <div class="card">
+            <h2>Race Control</h2>
+            <p>Start/stop sessions, trigger safety car, and issue penalties.</p>
+            <div class="actions">
+              <button class="primary">Start Session</button>
+              <button class="ghost">Pause</button>
+              <button class="danger">End Session</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Live Gaps</h2>
+            <ul class="list" id="live-gaps"></ul>
+          </div>
+          <div class="card">
+            <h2>Track Status</h2>
+            <div class="track-status">
+              <span class="badge green">GREEN</span>
+              <span class="badge">Pit Lane Open</span>
+              <span class="badge">Weather: Clear</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ai" class="view">
+        <div class="grid">
+          <div class="card">
+            <h2>AI Validation Queue</h2>
+            <p>Review detections with low confidence or duplicate suppression.</p>
+            <ul class="list" id="ai-queue"></ul>
+          </div>
+          <div class="card">
+            <h2>Camera Feed</h2>
+            <div class="feed">Camera feed placeholder</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="leaderboard" class="view">
+        <div class="card full">
+          <h2>Live Leaderboard</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Pos</th>
+                <th>Kart</th>
+                <th>Driver</th>
+                <th>Laps</th>
+                <th>Best Lap</th>
+                <th>Gap</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="racer" class="view">
+        <div class="grid">
+          <div class="card">
+            <h2>Personal Stats</h2>
+            <div class="stats">
+              <div>
+                <span class="label">Best Lap</span>
+                <span class="value">54.231</span>
+              </div>
+              <div>
+                <span class="label">Position</span>
+                <span class="value">P3</span>
+              </div>
+              <div>
+                <span class="label">Consistency</span>
+                <span class="value">92%</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Upcoming Sessions</h2>
+            <ul class="list" id="session-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="audit" class="view">
+        <div class="grid">
+          <div class="card">
+            <h2>Penalties</h2>
+            <ul class="list" id="penalty-list"></ul>
+          </div>
+          <div class="card">
+            <h2>Audit Trail</h2>
+            <ul class="list" id="audit-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
